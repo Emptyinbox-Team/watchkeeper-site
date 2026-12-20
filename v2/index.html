@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchkeeper Technologies</title>
+<meta name="description" content="Seven apps in twelve months. An independent product studio for iOS, Android, web and AI. Your idea could be number eight.">
+<meta name="theme-color" content="#07070a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070a; --fg:#f4f2ec; --mute:#8d8c94; --accent:#ffb020;
+  --disp:"Big Shoulders Display",Impact,sans-serif; --sans:"Archivo",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;cursor:none;transition:background 1.2s var(--ease)}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#000}
+
+/* grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.4s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,-1%)}100%{transform:translate(3%,1%)}}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:70;pointer-events:none;mix-blend-mode:difference}
+.cur-dot{width:8px;height:8px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.cur-ring{position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:44px;height:44px;transform:translate(-50%,-50%);mix-blend-mode:difference}
+.cur-ring i{display:block;width:100%;height:100%;border:1.5px solid #fff;border-radius:50%;transition:transform .25s var(--ease)}
+body.hovering .cur-ring i{transform:scale(1.6)}
+@media(hover:none){body{cursor:auto}.cur,.cur-ring{display:none}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1.1rem clamp(16px,3vw,40px);mix-blend-mode:difference;color:#fff}
+.wm{font:900 1.25rem/1 var(--disp);letter-spacing:.06em;text-transform:uppercase}
+.wm small{display:block;font:500 .62rem/1 var(--sans);letter-spacing:.3em;opacity:.7;margin-top:.3rem}
+.nav a.cta{font:500 .85rem var(--sans);letter-spacing:.04em;border:1px solid #fff;border-radius:999px;padding:.6rem 1.1rem}
+
+/* progress rail */
+.rail{position:fixed;right:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:14px;mix-blend-mode:difference}
+.rail a{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.3;transition:opacity .3s,transform .3s}
+.rail a.on{opacity:1;transform:scale(1.8)}
+@media(max-width:700px){.rail{display:none}}
+
+/* intro */
+.intro{height:280vh;position:relative}
+.intro .pin{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1400px}
+.k{position:absolute;left:clamp(16px,4vw,56px);top:50%;transform:translateY(-50%);z-index:3;font:900 clamp(4rem,10.5vw,11rem)/.86 var(--disp);text-shadow:0 2px 40px rgba(0,0,0,.6);text-transform:uppercase;letter-spacing:-.01em}
+.k span{display:block;overflow:hidden}
+.k span i{display:block;font-style:normal;transform:translateY(110%);transition:transform .9s var(--ease)}
+.k span i.on{transform:none}
+.k .acc{color:var(--accent)}
+.k .sub{font:500 clamp(.8rem,1.3vw,1rem)/1.5 var(--sans);text-transform:none;letter-spacing:0;color:var(--mute);max-width:34ch;margin-top:1.6rem;opacity:0;transition:opacity 1s var(--ease) .4s}
+.k .sub.on{opacity:1}
+.fan{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.ph{position:absolute;left:50%;top:50%;width:min(30vh,230px);aspect-ratio:9/19;border-radius:9% / 4.3%;background:#0b0b0e;padding:2.2%;box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1.5px rgba(255,255,255,.14);transform-style:preserve-3d;will-change:transform}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:7% / 3.4%;display:block}
+.ph::before{content:"";position:absolute;left:50%;top:2.6%;width:34%;height:3.6%;border-radius:999px;background:#0b0b0e;transform:translateX(-50%);z-index:2}
+.scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:500 .7rem var(--sans);letter-spacing:.3em;color:var(--mute);text-transform:uppercase;z-index:3}
+.scroll-hint::after{content:"";display:block;width:1px;height:38px;background:linear-gradient(var(--mute),transparent);margin:10px auto 0;animation:drop 1.6s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* scenes */
+.scene{height:190vh;position:relative}
+.scene .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:0 clamp(16px,5vw,80px);perspective:1600px}
+.sc-text{z-index:2}
+.sc-n{font:900 clamp(4rem,8.6vw,9.6rem)/.84 var(--disp);text-transform:uppercase;letter-spacing:-.01em;margin:0;position:relative}
+.sc-n .big{display:block;overflow:hidden}
+.sc-n .big i{display:block;font-style:normal;transform:translateY(105%)}
+.sc-idx{font:900 clamp(1rem,1.6vw,1.3rem)/1 var(--disp);color:var(--acc,var(--accent));letter-spacing:.2em;margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem}
+.sc-idx::after{content:"";height:1px;width:48px;background:currentColor;opacity:.6}
+.sc-line{font:500 clamp(1.1rem,2vw,1.6rem)/1.25 var(--sans);max-width:22ch;margin:1.6rem 0 1.2rem;opacity:0;transform:translateY(16px)}
+.sc-meta{display:flex;flex-wrap:wrap;gap:.5rem;opacity:0;transform:translateY(16px)}
+.sc-meta span{font:500 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.4rem .7rem;color:var(--fg)}
+.sc-meta a{font:500 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.4rem .9rem;background:var(--acc,var(--accent));color:#000}
+.sc-phone{justify-self:center;width:min(36vh,300px);aspect-ratio:9/19;border-radius:9% / 4.3%;background:#0b0b0e;padding:2.2%;box-shadow:0 60px 120px rgba(0,0,0,.65),inset 0 0 0 1.5px rgba(255,255,255,.16);position:relative;transform-style:preserve-3d;will-change:transform}
+.sc-phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:7% / 3.4%;display:block}
+.sc-phone::before{content:"";position:absolute;left:50%;top:2.6%;width:34%;height:3.6%;border-radius:999px;background:#0b0b0e;transform:translateX(-50%);z-index:2}
+.sc-phone::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 40%,transparent 60%,rgba(255,255,255,.06));pointer-events:none}
+.sc-glow{position:absolute;left:62%;top:50%;width:60vmax;height:60vmax;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--acc,var(--accent)) 0%,transparent 60%);opacity:.14;filter:blur(40px);pointer-events:none}
+.sc-ghost{position:absolute;right:-2vw;bottom:-4vw;font:900 clamp(10rem,32vw,34rem)/1 var(--disp);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.08);pointer-events:none;user-select:none}
+
+/* statement */
+.statement{min-height:100vh;display:grid;place-items:center;padding:20vh clamp(16px,5vw,80px);text-align:center}
+.statement h2{font:900 clamp(3.4rem,11vw,11rem)/.9 var(--disp);text-transform:uppercase;margin:0}
+.statement h2 em{font-style:normal;color:var(--accent)}
+.statement p{color:var(--mute);max-width:46ch;margin:2rem auto 0;font-size:clamp(1rem,1.4vw,1.2rem)}
+
+/* capabilities: three giant lines */
+.caps{padding:0 clamp(16px,5vw,80px) 20vh}
+.cap{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;padding:4vh 0;border-top:1px solid rgba(255,255,255,.12)}
+.cap h3{font:900 clamp(2.6rem,8vw,8rem)/.9 var(--disp);text-transform:uppercase;margin:0;transition:color .4s var(--ease),transform .5s var(--ease)}
+.cap:hover h3{color:var(--accent);transform:translateX(1vw)}
+.cap p{margin:0;color:var(--mute);max-width:38ch;text-align:right;font-size:.95rem}
+.cap p b{display:block;color:var(--fg);font-weight:500}
+
+/* process */
+.proc{padding:12vh clamp(16px,5vw,80px) 24vh;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;position:relative}
+.proc::before{content:"";position:absolute;left:clamp(16px,5vw,80px);right:clamp(16px,5vw,80px);top:calc(12vh + 2.1rem);height:1px;background:rgba(255,255,255,.14)}
+.proc div{position:relative;padding-top:3.4rem}
+.proc div::before{content:"";position:absolute;top:1.75rem;left:0;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px var(--bg)}
+.proc h4{font:900 clamp(1.8rem,3.4vw,3rem)/1 var(--disp);text-transform:uppercase;margin:0 0 .6rem}
+.proc p{margin:0;color:var(--mute);font-size:.92rem;max-width:30ch}
+
+/* end */
+.end{min-height:100vh;display:grid;place-items:center;text-align:center;padding:12vh clamp(16px,5vw,80px);position:relative;overflow:hidden}
+.end h2{font:900 clamp(3rem,10vw,10rem)/.9 var(--disp);text-transform:uppercase;margin:0 0 3rem}
+.mag{display:inline-block;font:900 clamp(1.4rem,3.4vw,3rem)/1 var(--disp);letter-spacing:.02em;background:var(--accent);color:#000;padding:1.2em 1.6em;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s var(--ease);will-change:transform}
+.mag:hover{box-shadow:0 0 0 12px rgba(255,176,32,.18)}
+.end .small{margin-top:2rem;color:var(--mute);font-size:.9rem}
+.end .small a{border-bottom:1px solid rgba(255,255,255,.3)}
+.shelf{display:flex;justify-content:center;gap:1.2vw;margin-top:8vh;perspective:900px}
+.shelf img{width:clamp(44px,6vw,86px);aspect-ratio:9/19;object-fit:cover;object-position:top;border-radius:10px;border:1px solid rgba(255,255,255,.15);transform:rotateY(-10deg);transition:transform .4s var(--ease)}
+.shelf img:hover{transform:rotateY(0) translateY(-10px) scale(1.08)}
+footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.4rem clamp(16px,5vw,80px);color:var(--mute);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.1)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .scene{height:170vh}
+  .scene .pin{grid-template-columns:1fr;align-content:start;gap:3vh;padding-top:15vh}
+  .sc-n{font-size:clamp(3rem,15vw,6rem)}
+  .sc-phone{width:min(27vh,200px)}
+  .sc-glow{left:50%}
+  .cap{grid-template-columns:1fr}.cap p{text-align:left}
+  .proc{grid-template-columns:1fr 1fr;row-gap:2.4rem}.proc::before{display:none}.proc div::before{top:1.75rem}
+  .k{font-size:clamp(3.6rem,17vw,8rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .k span i,.sc-n .big i{transform:none!important}.sc-line,.sc-meta,.k .sub,.rv{opacity:1!important;transform:none!important}
+  body::after{display:none}
+}
+</style>
+</head>
+<body>
+<div class="cur"><div class="cur-dot"></div></div><div class="cur-ring"><i></i></div>
+
+<header class="nav">
+  <a class="wm" href="#top">Watchkeeper<small>TECHNOLOGIES</small></a>
+  <a class="cta" href="#start" data-h>Start a project</a>
+</header>
+<nav class="rail" id="rail" aria-label="Apps"></nav>
+
+<main id="top">
+  <section class="intro" id="intro">
+    <div class="pin">
+      <div class="fan" id="fan"></div>
+      <h1 class="k">
+        <span><i>Seven apps.</i></span>
+        <span><i>Twelve months.</i></span>
+        <span><i class="acc">One studio.</i></span>
+        <p class="sub">We design, build and ship mobile, web and AI products. These are ours. The next one could be yours.</p>
+      </h1>
+      <div class="scroll-hint">Scroll</div>
+    </div>
+  </section>
+
+  <div id="scenes"></div>
+
+  <section class="statement">
+    <div>
+      <h2 class="rv">Your idea could be <em>number eight.</em></h2>
+      <p class="rv">Everything above went from a blank repo to a store listing with the same small team you would brief. No agency layers, no hand-offs, no decks.</p>
+    </div>
+  </section>
+
+  <section class="caps" id="caps">
+    <a class="cap rv" href="#start" data-h><h3>Native mobile</h3><p><b>Swift, Kotlin, offline-first</b>iPhone, iPad and Android, store submission handled end to end.</p></a>
+    <a class="cap rv" href="#start" data-h><h3>Web &amp; SaaS</h3><p><b>Next.js, Supabase, Stripe</b>Auth, billing, roles, email, background jobs, analytics on day one.</p></a>
+    <a class="cap rv" href="#start" data-h><h3>AI that earns its place</h3><p><b>Claude, OpenAI, voice</b>Summaries, drafting, agents on your data. Used where it helps, left out where it would be a demo.</p></a>
+    <a class="cap rv" href="#start" data-h><h3>Course &amp; content apps</h3><p><b>169 narrated lessons shipped</b>Syllabus to synthesized narration, demos and tests, in weeks.</p></a>
+  </section>
+
+  <section class="proc" id="how">
+    <div class="rv"><h4>Talk</h4><p>Thirty minutes on what you need and who it's for. If we're not the fit, we'll say so.</p></div>
+    <div class="rv"><h4>Sprint</h4><p>Two fixed-scope weeks. A real build on your phone at the end, and a clear price for the rest.</p></div>
+    <div class="rv"><h4>Ship</h4><p>Store submission, analytics, crash reporting and the first month of fixes are part of the job.</p></div>
+    <div class="rv"><h4>Own</h4><p>Your repo, your accounts, your data, documented so the next developer says thank you.</p></div>
+  </section>
+
+  <section class="end" id="start">
+    <div>
+      <h2 class="rv">Let's make<br>number eight.</h2>
+      <a class="mag rv" id="mag" href="mailto:jj@watchkeeper.me?subject=Number%20eight" data-h>jj@watchkeeper.me</a>
+      <p class="small rv">We reply within a day. Also on <a href="https://www.linkedin.com/company/watchkeeper-technologies" data-h>LinkedIn</a> and <a href="https://www.instagram.com/watchkeepertech/" data-h>Instagram</a>.</p>
+      <div class="shelf rv" id="shelf"></div>
+    </div>
+  </section>
+</main>
+<footer><span>© <span id="y"></span> Watchkeeper Technologies Inc.</span><span>Independent product studio</span></footer>
+
+<script>
+const APPS=[
+ {id:'watchkeeper',name:'Watch<br>Keeper',short:'WatchKeeper',line:'The passage logbook that writes to the people waiting at home.',meta:['iPhone','iPad','Web','AI briefs'],acc:'#ffb020',bg:'#07090f',href:'https://apps.apple.com/app/id6840175937'},
+ {id:'quicklog',name:'Quick<br>Log',short:'Quick Log',line:'Say what is happening. It becomes a structured log entry.',meta:['iPhone','Voice','On-device'],acc:'#4da3ff',bg:'#070b12',href:'https://apps.apple.com/app/id6840457001'},
+ {id:'gotcrew',name:'Got<br>Crew',short:'GotCrew',line:'A two-sided marketplace: skippers find crew, crew find passages.',meta:['iPhone','Android','Marketplace'],acc:'#2ed3a0',bg:'#06100d',href:'https://apps.apple.com/app/id6839821594'},
+ {id:'celestial',name:'Celestial',short:'Celestial',line:'Celestial navigation taught box by box, with the line of position plotted.',meta:['iPhone','iPad','Offline'],acc:'#ff7a45',bg:'#0b1113',href:'https://apps.apple.com/app/id6846182098'},
+ {id:'forecasting',name:'Marine<br>Forecasting',short:'Marine Forecasting',line:'92 narrated lessons on reading the weather, with demos and tests.',meta:['iPhone','iPad','92 lessons'],acc:'#ffc96b',bg:'#0a0d12',href:'https://apps.apple.com/app/id6847294989'},
+ {id:'diesel',name:'Marine<br>Diesel',short:'Marine Diesel',line:'77 lessons on the engine under your feet, owner to workshop depth.',meta:['iPhone','iPad','77 lessons'],acc:'#f6a01a',bg:'#0d0b08',href:'https://apps.apple.com/app/id6847316242'},
+ {id:'oneglove',name:'One<br>Glove',short:'One Glove',line:'Photograph the glove you found or lost. It finds the other one.',meta:['iPhone','Android','Image matching'],acc:'#ffd84d',bg:'#120d06',href:'https://github.com/Emptyinbox-Team/one-glove'},
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+
+/* build */
+$('#fan').innerHTML=APPS.map(a=>`<div class="ph"><img src="img/${a.id}.jpg" alt="" loading="eager"></div>`).join('');
+$('#scenes').innerHTML=APPS.map((a,i)=>`
+<section class="scene" id="s-${a.id}" style="--acc:${a.acc}" data-bg="${a.bg}">
+  <div class="pin">
+    <div class="sc-glow"></div>
+    <div class="sc-text">
+      <div class="sc-idx">${String(i+1).padStart(2,'0')} / 07</div>
+      <h2 class="sc-n">${a.name.split('<br>').map(w=>`<span class="big"><i>${w}</i></span>`).join('')}</h2>
+      <p class="sc-line">${a.line}</p>
+      <div class="sc-meta">${a.meta.map(m=>`<span>${m}</span>`).join('')}<a href="${a.href}" target="_blank" rel="noopener" data-h>Open ↗</a></div>
+    </div>
+    <div class="sc-phone"><img src="img/${a.id}.jpg" alt="${a.short} screen"></div>
+    <div class="sc-ghost">${String(i+1).padStart(2,'0')}</div>
+  </div>
+</section>`).join('');
+$('#rail').innerHTML=APPS.map(a=>`<a href="#s-${a.id}" title="${a.short}" data-h></a>`).join('');
+$('#shelf').innerHTML=APPS.map(a=>`<a href="#s-${a.id}" data-h><img src="img/${a.id}.jpg" alt="${a.short}"></a>`).join('');
+$('#y').textContent=new Date().getFullYear();
+
+/* helpers */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>1-Math.pow(1-t,3);
+function prog(el){const r=el.getBoundingClientRect();const total=r.height-innerHeight;return clamp(-r.top/total,0,1)}
+
+/* intro fan */
+const phones=[...document.querySelectorAll('.ph')];
+const kw=[...document.querySelectorAll('.k span i')], ksub=$('.k .sub');
+const N=APPS.length;
+function intro(p){
+  const spread=ease(clamp(p/.4,0,1));           // 0..1 : phones rise and fan out
+  const away=ease(clamp((p-.72)/.28,0,1));      // last stretch: phones drift up/out
+  const isM=innerWidth<860;
+  phones.forEach((ph,i)=>{
+    const t=(i-(N-1)/2)/((N-1)/2);              // -1..1
+    const x=lerp(isM?0:26, t*(isM?40:24)+(isM?0:26), spread);   // vw
+    const y=lerp(isM?34:28, (isM?26:4)+Math.abs(t)*9, spread) - away*160;
+    const rz=lerp(0,t*10,spread);
+    const ry=lerp(0,-t*32,spread);
+    const z=lerp(-200,-Math.abs(t)*340,spread);
+    const sc=1+(1-Math.abs(t))*.3*spread;
+    ph.style.transform=`translate(-50%,-50%) translate3d(${x}vw,${y}vh,${z}px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
+    ph.style.opacity=1-away;
+  });
+  kw.forEach((w,i)=>w.classList.toggle('on',p>=i*.09));
+  ksub.classList.toggle('on',p>.3);
+  $('.scroll-hint').style.opacity=p<.05?1:0;
+}
+
+/* scenes */
+const scenes=[...document.querySelectorAll('.scene')].map(s=>({el:s,bg:s.dataset.bg,phone:s.querySelector('.sc-phone'),words:[...s.querySelectorAll('.sc-n .big i')],line:s.querySelector('.sc-line'),meta:s.querySelector('.sc-meta'),ghost:s.querySelector('.sc-ghost')}));
+const rail=[...document.querySelectorAll('#rail a')];
+let curBg='';
+function sceneTick(){
+  let active=-1;
+  scenes.forEach((s,i)=>{
+    const r=s.el.getBoundingClientRect();
+    if(r.top>innerHeight||r.bottom<0) return;
+    const p=prog(s.el);
+    if(r.top<=innerHeight*.5&&r.bottom>innerHeight*.5) active=i;
+    const inn=ease(clamp(p/.35,0,1)), out=ease(clamp((p-.8)/.2,0,1));
+    const ry=lerp(26,-14,p), rx=lerp(8,-6,p), ty=lerp(30,-30,p);
+    s.phone.style.transform=`translateY(${ty+out*-60}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${lerp(.86,1,inn)*(1-out*.1)})`;
+    s.phone.style.opacity=1-out;
+    s.words.forEach((w,j)=>{w.style.transform=`translateY(${(1-ease(clamp((p-j*.05)/.3,0,1)))*105}%)`});
+    const t2=ease(clamp((p-.12)/.3,0,1));
+    s.line.style.opacity=t2*(1-out);s.line.style.transform=`translateY(${(1-t2)*16}px)`;
+    const t3=ease(clamp((p-.2)/.3,0,1));
+    s.meta.style.opacity=t3*(1-out);s.meta.style.transform=`translateY(${(1-t3)*16}px)`;
+    s.ghost.style.transform=`translateY(${lerp(10,-10,p)}vh)`;
+  });
+  rail.forEach((d,i)=>d.classList.toggle('on',i===active));
+  const bg=active>=0?scenes[active].bg:'#07070a';
+  if(bg!==curBg){curBg=bg;document.body.style.background=bg;document.documentElement.style.setProperty('--bg',bg)}
+}
+
+function tick(){
+  const ir=$('#intro').getBoundingClientRect();
+  if(ir.bottom>0) intro(prog($('#intro')));
+  sceneTick();
+  requestAnimationFrame(tick);
+}
+if(!reduce){requestAnimationFrame(tick)}else{
+  intro(.6);document.querySelectorAll('.sc-phone').forEach(p=>p.style.transform='none');
+}
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* cursor + magnetic */
+if(matchMedia('(hover:hover)').matches&&!reduce){
+  const dot=$('.cur'),ring=$('.cur-ring');let mx=0,my=0,rx=0,ry=0;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`});
+  (function loop(){rx=lerp(rx,mx,.18);ry=lerp(ry,my,.18);ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+  document.querySelectorAll('[data-h],a').forEach(el=>{el.addEventListener('pointerenter',()=>document.body.classList.add('hovering'));el.addEventListener('pointerleave',()=>document.body.classList.remove('hovering'))});
+  const mag=$('#mag');
+  mag.addEventListener('pointermove',e=>{const r=mag.getBoundingClientRect();mag.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+  mag.addEventListener('pointerleave',()=>mag.style.transform='');
+}
+</script>
+</body>
+</html>
