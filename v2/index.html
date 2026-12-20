@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Watchkeeper Technologies</title>
-<meta name="description" content="Seven apps in twelve months. An independent product studio for iOS, Android, web and AI. Your idea could be number eight.">
+<meta name="description" content="Watchkeeper Technologies is a full-stack product studio: native mobile apps, web platforms and SaaS, AI agents and automation, and the sites that sell them. Shipped, in the stores, in use.">
 <meta name="theme-color" content="#07070a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;500&display=swap" rel="stylesheet">
@@ -84,6 +84,27 @@ body.hovering .cur-ring i{transform:scale(1.6)}
 .sc-glow{position:absolute;left:62%;top:50%;width:60vmax;height:60vmax;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--acc,var(--accent)) 0%,transparent 60%);opacity:.14;filter:blur(40px);pointer-events:none}
 .sc-ghost{position:absolute;right:-2vw;bottom:-4vw;font:900 clamp(10rem,32vw,34rem)/1 var(--disp);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.08);pointer-events:none;user-select:none}
 
+/* browser frame (web chapters) */
+.sc-web{justify-self:center;width:min(46vw,760px);aspect-ratio:16/10.6;border-radius:14px;background:#0b0b0e;box-shadow:0 60px 120px rgba(0,0,0,.65),inset 0 0 0 1.5px rgba(255,255,255,.16);position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.sc-web::before{content:"";position:absolute;left:0;right:0;top:0;height:5.5%;background:#15151a;border-bottom:1px solid rgba(255,255,255,.08)}
+.sc-web::after{content:"";position:absolute;left:1.6%;top:1.9%;width:1.4%;aspect-ratio:1;border-radius:50%;background:#ff5f57;box-shadow:2.4vw 0 0 #febc2e,4.8vw 0 0 #28c840;transform:scale(.6);transform-origin:left center}
+.sc-web img{position:absolute;left:0;right:0;top:5.5%;width:100%;height:94.5%;object-fit:cover;object-position:top;display:block}
+.sc-pair{justify-self:center;display:flex;gap:2vw;align-items:flex-end;transform-style:preserve-3d;will-change:transform}
+.sc-pair .sc-phone{transform:none!important;width:min(30vh,250px);transition:none}
+.sc-pair .sc-phone:nth-child(2){margin-bottom:5vh}
+.ph.web{width:min(44vh,340px);aspect-ratio:16/10.6;border-radius:12px;padding:0;overflow:hidden}
+.ph.web img{border-radius:0}.ph.web::before{width:100%;left:0;top:0;height:7%;border-radius:0;transform:none;background:#15151a}
+.ph.web img{height:93%;margin-top:7%}
+.lab{padding:0 clamp(16px,5vw,80px) 18vh;display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;align-items:start}
+.lab h3{font:900 clamp(1.6rem,3vw,2.6rem)/1 var(--disp);text-transform:uppercase;margin:0 0 1.6rem;color:var(--mute)}
+.lab ul{list-style:none;margin:0;padding:0}
+.lab li{padding:1.1rem 0;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:baseline}
+.lab li b{font:900 clamp(1.2rem,2vw,1.7rem)/1 var(--disp);text-transform:uppercase;white-space:nowrap}
+.lab li span{color:var(--mute);font-size:.95rem}
+.stats{display:flex;flex-wrap:wrap;gap:3vw 5vw;padding:0 clamp(16px,5vw,80px) 16vh}
+.stats div b{display:block;font:900 clamp(3rem,7vw,7rem)/.9 var(--disp);color:var(--accent)}
+.stats div span{color:var(--mute);font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
+
 /* statement */
 .statement{min-height:100vh;display:grid;place-items:center;padding:20vh clamp(16px,5vw,80px);text-align:center}
 .statement h2{font:900 clamp(3.4rem,11vw,11rem)/.9 var(--disp);text-transform:uppercase;margin:0}
@@ -123,6 +144,7 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;paddin
 .rv.in{opacity:1;transform:none}
 
 @media(max-width:860px){
+  .sc-web{width:min(88vw,520px)}.sc-pair .sc-phone{width:min(22vh,150px)}.lab{grid-template-columns:1fr}.lab li{grid-template-columns:1fr;gap:.3rem}
   .scene{height:170vh}
   .scene .pin{grid-template-columns:1fr;align-content:start;gap:3vh;padding-top:15vh}
   .sc-n{font-size:clamp(3rem,15vw,6rem)}
@@ -153,10 +175,10 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;paddin
     <div class="pin">
       <div class="fan" id="fan"></div>
       <h1 class="k">
-        <span><i>Seven apps.</i></span>
-        <span><i>Twelve months.</i></span>
-        <span><i class="acc">One studio.</i></span>
-        <p class="sub">We design, build and ship mobile, web and AI products. These are ours. The next one could be yours.</p>
+        <span><i>Apps.</i></span>
+        <span><i>Platforms.</i></span>
+        <span><i class="acc">Agents.</i></span>
+        <p class="sub">A full-stack product studio. Native mobile, web and SaaS, AI automation, and the sites that sell them. Everything here is live.</p>
       </h1>
       <div class="scroll-hint">Scroll</div>
     </div>
@@ -166,16 +188,43 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;paddin
 
   <section class="statement">
     <div>
-      <h2 class="rv">Your idea could be <em>number eight.</em></h2>
-      <p class="rv">Everything above went from a blank repo to a store listing with the same small team you would brief. No agency layers, no hand-offs, no decks.</p>
+      <h2 class="rv">One team. <em>Whole product.</em></h2>
+      <p class="rv">Strategy, design, native code, backend, AI, launch and the first month of fixes, from the same small senior team you brief on day one. No agency layers, no hand-offs, no decks.</p>
     </div>
   </section>
 
   <section class="caps" id="caps">
-    <a class="cap rv" href="#start" data-h><h3>Native mobile</h3><p><b>Swift, Kotlin, offline-first</b>iPhone, iPad and Android, store submission handled end to end.</p></a>
-    <a class="cap rv" href="#start" data-h><h3>Web &amp; SaaS</h3><p><b>Next.js, Supabase, Stripe</b>Auth, billing, roles, email, background jobs, analytics on day one.</p></a>
-    <a class="cap rv" href="#start" data-h><h3>AI that earns its place</h3><p><b>Claude, OpenAI, voice</b>Summaries, drafting, agents on your data. Used where it helps, left out where it would be a demo.</p></a>
-    <a class="cap rv" href="#start" data-h><h3>Course &amp; content apps</h3><p><b>169 narrated lessons shipped</b>Syllabus to synthesized narration, demos and tests, in weeks.</p></a>
+    <a class="cap rv" href="#start" data-h><h3>Native mobile</h3><p><b>Swift, Kotlin, offline-first</b>iPhone, iPad and Android, store submission handled end to end. Nine native apps shipped.</p></a>
+    <a class="cap rv" href="#start" data-h><h3>Web platforms &amp; SaaS</h3><p><b>Next.js, Supabase, Postgres, Stripe</b>Multi-tenant, auth, billing, roles, email, background jobs, analytics on day one.</p></a>
+    <a class="cap rv" href="#start" data-h><h3>AI agents &amp; automation</h3><p><b>Claude, OpenAI, voice, your own data</b>Briefs, triage, drafting, quoting. Wired into the systems you already run.</p></a>
+    <a class="cap rv" href="#start" data-h><h3>Brand &amp; marketing sites</h3><p><b>Fast, static, built to convert</b>Company sites, landing pages, editorial publications. No page builders.</p></a>
+    <a class="cap rv" href="#start" data-h><h3>Course &amp; content apps</h3><p><b>169 narrated lessons shipped</b>Syllabus to synthesized narration, demos and tests, inside a polished app, in weeks.</p></a>
+  </section>
+
+  <section class="lab" id="lab">
+    <div class="rv"><h3>Also on the bench</h3>
+      <ul>
+        <li><b>SEOWings</b><span>Multi-tenant AI marketing-intelligence SaaS: organic SEO, AI/LLM visibility, local, paid media and white-label reporting in one dashboard.</span></li>
+        <li><b>Nectar</b><span>AI-enhanced GTD for web, macOS and iOS. Capture from Slack, mail and meeting notes; AI clarifies and organizes.</span></li>
+        <li><b>Shore Crew</b><span>Native iOS companion for the people ashore: live track, status and escalation, joined by a single invite link.</span></li>
+        <li><b>Quote portal</b><span>Secure, signable, payable quote portal for a managed-IT firm: e-signature, Stripe, comments, unguessable URLs.</span></li>
+      </ul>
+    </div>
+    <div class="rv"><h3>How we work</h3>
+      <ul>
+        <li><b>Stack</b><span>Swift, Kotlin, TypeScript, Next.js, Supabase, Postgres, Stripe, Inngest, Resend, Vercel, Claude, OpenAI, ElevenLabs.</span></li>
+        <li><b>Shape</b><span>Founder-led, senior only. You talk to the people writing the code.</span></li>
+        <li><b>Ownership</b><span>Your repos, your accounts, your data, documented.</span></li>
+        <li><b>Clients</b><span>Founders, operators and small businesses in Canada, New Zealand and anywhere with a time zone.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stats rv" id="stats">
+    <div><b>9</b><span>native apps in the stores</span></div>
+    <div><b>4</b><span>web platforms in production</span></div>
+    <div><b>1,700+</b><span>commits this year</span></div>
+    <div><b>2</b><span>weeks to a first working build</span></div>
   </section>
 
   <section class="proc" id="how">
@@ -187,8 +236,8 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;paddin
 
   <section class="end" id="start">
     <div>
-      <h2 class="rv">Let's make<br>number eight.</h2>
-      <a class="mag rv" id="mag" href="mailto:jj@watchkeeper.me?subject=Number%20eight" data-h>jj@watchkeeper.me</a>
+      <h2 class="rv">Let's build<br>yours.</h2>
+      <a class="mag rv" id="mag" href="mailto:jj@watchkeeper.me?subject=New%20project" data-h>jj@watchkeeper.me</a>
       <p class="small rv">We reply within a day. Also on <a href="https://www.linkedin.com/company/watchkeeper-technologies" data-h>LinkedIn</a> and <a href="https://www.instagram.com/watchkeepertech/" data-h>Instagram</a>.</p>
       <div class="shelf rv" id="shelf"></div>
     </div>
@@ -198,35 +247,37 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;paddin
 
 <script>
 const APPS=[
- {id:'watchkeeper',name:'Watch<br>Keeper',short:'WatchKeeper',line:'The passage logbook that writes to the people waiting at home.',meta:['iPhone','iPad','Web','AI briefs'],acc:'#ffb020',bg:'#07090f',href:'https://apps.apple.com/app/id6840175937'},
- {id:'quicklog',name:'Quick<br>Log',short:'Quick Log',line:'Say what is happening. It becomes a structured log entry.',meta:['iPhone','Voice','On-device'],acc:'#4da3ff',bg:'#070b12',href:'https://apps.apple.com/app/id6840457001'},
- {id:'gotcrew',name:'Got<br>Crew',short:'GotCrew',line:'A two-sided marketplace: skippers find crew, crew find passages.',meta:['iPhone','Android','Marketplace'],acc:'#2ed3a0',bg:'#06100d',href:'https://apps.apple.com/app/id6839821594'},
- {id:'celestial',name:'Celestial',short:'Celestial',line:'Celestial navigation taught box by box, with the line of position plotted.',meta:['iPhone','iPad','Offline'],acc:'#ff7a45',bg:'#0b1113',href:'https://apps.apple.com/app/id6846182098'},
- {id:'forecasting',name:'Marine<br>Forecasting',short:'Marine Forecasting',line:'92 narrated lessons on reading the weather, with demos and tests.',meta:['iPhone','iPad','92 lessons'],acc:'#ffc96b',bg:'#0a0d12',href:'https://apps.apple.com/app/id6847294989'},
- {id:'diesel',name:'Marine<br>Diesel',short:'Marine Diesel',line:'77 lessons on the engine under your feet, owner to workshop depth.',meta:['iPhone','iPad','77 lessons'],acc:'#f6a01a',bg:'#0d0b08',href:'https://apps.apple.com/app/id6847316242'},
- {id:'oneglove',name:'One<br>Glove',short:'One Glove',line:'Photograph the glove you found or lost. It finds the other one.',meta:['iPhone','Android','Image matching'],acc:'#ffd84d',bg:'#120d06',href:'https://github.com/Emptyinbox-Team/one-glove'},
+ {id:'watchkeeper',type:'web',img:'web-watchkeeper',name:'Watch<br>Keeper',short:'WatchKeeper',line:'A subscription SaaS, a web app, iPhone, iPad and Android, and an AI that writes the daily brief.',meta:['Web','iOS','Android','SaaS','AI'],acc:'#ffb020',bg:'#07090f',href:'https://watchkeeper.me'},
+ {id:'cad',type:'web',img:'web-cad',name:'Control<br>Alt Delete',short:'Control Alt Delete',line:'Brand site, client portal, signable quote system and ticket-triage agents for a managed-IT firm.',meta:['Site','Portal','Stripe','Agents'],acc:'#ff3b3b',bg:'#120708',href:'https://ctrl-alt-delete.ca'},
+ {id:'gotcrew',type:'phone',img:'gotcrew',name:'Got<br>Crew',short:'GotCrew',line:'A two-sided marketplace with profiles, trust signals and messaging. Native on both platforms.',meta:['iOS','Android','Marketplace'],acc:'#2ed3a0',bg:'#06100d',href:'https://apps.apple.com/app/id6839821594'},
+ {id:'courses',type:'pair',img:'forecasting',img2:'diesel',name:'Course<br>Apps',short:'Course apps',line:'Three teaching apps, 169 narrated lessons, demos and tests. A pipeline from syllabus to store in weeks.',meta:['iOS','iPad','ElevenLabs','Offline'],acc:'#ffc96b',bg:'#0a0d12',href:'https://apps.apple.com/app/id6847294989'},
+ {id:'northmark',type:'web',img:'web-northmark',name:'North<br>mark',short:'Northmark',line:'Five landing-page directions for an accounting firm, built as real pages so the client chose by using them.',meta:['Brand','Landing pages','Static'],acc:'#d4b36a',bg:'#0a100c',href:'#start'},
+ {id:'oneglove',type:'phone',img:'oneglove',name:'One<br>Glove',short:'One Glove',line:'Photograph the glove you found or lost; it finds the other one. Image matching, iOS and Android.',meta:['iOS','Android','Image matching'],acc:'#ffd84d',bg:'#120d06',href:'https://github.com/Emptyinbox-Team/one-glove'},
+ {id:'cloudnine',type:'web',img:'web-cloudnine',name:'Cloud Nine<br>Chronicles',short:'Cloud Nine Chronicles',line:'An editorial publication built as a fast static site: newspaper typography, no CMS, no page weight.',meta:['Editorial','Static','Photography'],acc:'#e8e1d1',bg:'#0d0c0a',href:'https://svcloudnine.cloud'},
+ {id:'quicklog',type:'phone',img:'quicklog',name:'Quick<br>Log',short:'Quick Log',line:'Speech to structured data. Say what is happening and the entry is written, with position and time from the phone.',meta:['iOS','Android','Voice'],acc:'#4da3ff',bg:'#070b12',href:'https://apps.apple.com/app/id6840457001'},
 ];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
 
 /* build */
-$('#fan').innerHTML=APPS.map(a=>`<div class="ph"><img src="img/${a.id}.jpg" alt="" loading="eager"></div>`).join('');
+const FAN=['oneglove','web-cad','gotcrew','web-watchkeeper','forecasting','web-northmark','quicklog'];
+$('#fan').innerHTML=FAN.map(f=>`<div class="ph${f.startsWith('web')?' web':''}"><img src="img/${f}.jpg" alt="" loading="eager"></div>`).join('');
 $('#scenes').innerHTML=APPS.map((a,i)=>`
 <section class="scene" id="s-${a.id}" style="--acc:${a.acc}" data-bg="${a.bg}">
   <div class="pin">
     <div class="sc-glow"></div>
     <div class="sc-text">
-      <div class="sc-idx">${String(i+1).padStart(2,'0')} / 07</div>
+      <div class="sc-idx">${String(i+1).padStart(2,'0')} / 08</div>
       <h2 class="sc-n">${a.name.split('<br>').map(w=>`<span class="big"><i>${w}</i></span>`).join('')}</h2>
       <p class="sc-line">${a.line}</p>
       <div class="sc-meta">${a.meta.map(m=>`<span>${m}</span>`).join('')}<a href="${a.href}" target="_blank" rel="noopener" data-h>Open ↗</a></div>
     </div>
-    <div class="sc-phone"><img src="img/${a.id}.jpg" alt="${a.short} screen"></div>
+    ${a.type==='web'?`<div class="sc-web sc-art"><img src="img/${a.img}.jpg" alt="${a.short}"></div>`:a.type==='pair'?`<div class="sc-pair sc-art"><div class="sc-phone"><img src="img/${a.img}.jpg" alt=""></div><div class="sc-phone"><img src="img/${a.img2}.jpg" alt=""></div></div>`:`<div class="sc-phone sc-art"><img src="img/${a.img}.jpg" alt="${a.short} screen"></div>`}
     <div class="sc-ghost">${String(i+1).padStart(2,'0')}</div>
   </div>
 </section>`).join('');
 $('#rail').innerHTML=APPS.map(a=>`<a href="#s-${a.id}" title="${a.short}" data-h></a>`).join('');
-$('#shelf').innerHTML=APPS.map(a=>`<a href="#s-${a.id}" data-h><img src="img/${a.id}.jpg" alt="${a.short}"></a>`).join('');
+$('#shelf').innerHTML=['watchkeeper','quicklog','gotcrew','celestial','forecasting','diesel','oneglove'].map(id=>`<img src="img/${id}.jpg" alt="">`).join('');
 $('#y').textContent=new Date().getFullYear();
 
 /* helpers */
@@ -238,7 +289,7 @@ function prog(el){const r=el.getBoundingClientRect();const total=r.height-innerH
 /* intro fan */
 const phones=[...document.querySelectorAll('.ph')];
 const kw=[...document.querySelectorAll('.k span i')], ksub=$('.k .sub');
-const N=APPS.length;
+const N=FAN.length;
 function intro(p){
   const spread=ease(clamp(p/.4,0,1));           // 0..1 : phones rise and fan out
   const away=ease(clamp((p-.72)/.28,0,1));      // last stretch: phones drift up/out
@@ -260,7 +311,7 @@ function intro(p){
 }
 
 /* scenes */
-const scenes=[...document.querySelectorAll('.scene')].map(s=>({el:s,bg:s.dataset.bg,phone:s.querySelector('.sc-phone'),words:[...s.querySelectorAll('.sc-n .big i')],line:s.querySelector('.sc-line'),meta:s.querySelector('.sc-meta'),ghost:s.querySelector('.sc-ghost')}));
+const scenes=[...document.querySelectorAll('.scene')].map(s=>({el:s,bg:s.dataset.bg,phone:s.querySelector('.sc-art'),words:[...s.querySelectorAll('.sc-n .big i')],line:s.querySelector('.sc-line'),meta:s.querySelector('.sc-meta'),ghost:s.querySelector('.sc-ghost')}));
 const rail=[...document.querySelectorAll('#rail a')];
 let curBg='';
 function sceneTick(){
@@ -271,7 +322,7 @@ function sceneTick(){
     const p=prog(s.el);
     if(r.top<=innerHeight*.5&&r.bottom>innerHeight*.5) active=i;
     const inn=ease(clamp(p/.35,0,1)), out=ease(clamp((p-.8)/.2,0,1));
-    const ry=lerp(26,-14,p), rx=lerp(8,-6,p), ty=lerp(30,-30,p);
+    const web=s.el.querySelector('.sc-web'); const k=web?.45:1; const ry=lerp(26,-14,p)*k, rx=lerp(8,-6,p)*k, ty=lerp(30,-30,p);
     s.phone.style.transform=`translateY(${ty+out*-60}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${lerp(.86,1,inn)*(1-out*.1)})`;
     s.phone.style.opacity=1-out;
     s.words.forEach((w,j)=>{w.style.transform=`translateY(${(1-ease(clamp((p-j*.05)/.3,0,1)))*105}%)`});
@@ -293,7 +344,7 @@ function tick(){
   requestAnimationFrame(tick);
 }
 if(!reduce){requestAnimationFrame(tick)}else{
-  intro(.6);document.querySelectorAll('.sc-phone').forEach(p=>p.style.transform='none');
+  intro(.6);document.querySelectorAll('.sc-art').forEach(p=>p.style.transform='none');
 }
 
 /* reveals */
