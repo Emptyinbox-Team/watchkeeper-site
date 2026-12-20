@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watchkeeper Technologies</title>
+  <meta name="description" content="Watchkeeper Technologies Inc. builds calm, AI-assisted tools for offshore sailors and the people waiting ashore. Meet the suite and the team.">
+  <meta name="theme-color" content="#05090f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Watchkeeper Technologies home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M16 6v10l6 4" fill="none" stroke="var(--brass)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="1.6" fill="var(--kelp)"/>
+      </svg>
+      <span>Watchkeeper <span class="brand-thin">Technologies</span></span>
+    </a>
+    <nav>
+      <a href="#suite">Suite</a>
+      <a href="#how">How it fits</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark mode">
+      <span class="mono">NIGHT WATCH</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <p class="eyebrow mono"><span class="pulse"></span> ALL WELL ABOARD · <span id="utc-clock">--:--Z</span></p>
+      <h1>Quiet instruments for loud oceans.</h1>
+      <p class="lede">Watchkeeper Technologies builds a suite of apps for offshore sailors and the people waiting ashore: a passage logbook, voice logging, crew finding, and courses in celestial navigation, weather and diesel. Six apps on the App Store, built by a sailor with 30,000 ocean miles.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#suite">Explore the suite</a>
+        <a class="btn btn-ghost" href="https://watchkeeper.me/apps" target="_blank" rel="noopener">Apps on the App Store ↗</a>
+      </div>
+      <div class="hero-readout mono" aria-label="Sample instrument readout">
+        <span>POS 35°19′S 174°07′E</span>
+        <span>WIND 14 kt SE</span>
+        <span>BARO 1013.2 ↑</span>
+        <span class="ok">NEXT BRIEF 18:00Z</span>
+      </div>
+    </section>
+
+    <!-- Suite -->
+    <section id="suite" class="section">
+      <div class="section-head">
+        <p class="eyebrow mono">THE SUITE</p>
+        <h2>One logbook. Several instruments.</h2>
+        <p class="muted">Log the passage, log it by voice, find the crew to sail it with, and learn to fix your position by the Sun and stars, read the weather and look after your diesel. Made by sailors for sailors.</p>
+      </div>
+      <div class="bento" id="app-grid"><!-- rendered by js/main.js --></div>
+    </section>
+
+    <!-- How it fits -->
+    <section id="how" class="section">
+      <div class="section-head">
+        <p class="eyebrow mono">HOW IT FITS TOGETHER</p>
+        <h2>Log once. Everyone who cares is briefed.</h2>
+      </div>
+      <ol class="flow">
+        <li><span class="mono step">01</span><h3>Skipper logs</h3><p>Position, weather, a reef in the main. Structured, quick, offline-tolerant.</p></li>
+        <li><span class="mono step">02</span><h3>Watchkeeper reads</h3><p>An AI pass turns the raw log into a calm, specific status. Never dramatic.</p></li>
+        <li><span class="mono step">03</span><h3>Shore is briefed</h3><p>Twice a day, by email. The sentence that matters most: <em>all well aboard</em>.</p></li>
+        <li><span class="mono step">04</span><h3>Silence has a plan</h3><p>A missed check-in escalates in steps. Action first, explanation last.</p></li>
+      </ol>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="section">
+      <div class="section-head">
+        <p class="eyebrow mono">THE TEAM</p>
+        <h2>Small crew, long watches.</h2>
+        <p class="muted">Watchkeeper Technologies Inc. is a bootstrapped company registered in Pemberton, British Columbia, and run from wherever the boat is.</p>
+      </div>
+      <div class="team" id="team-grid"><!-- rendered by js/main.js --></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section contact">
+      <p class="eyebrow mono">CONTACT</p>
+      <h2>Talk to the watch.</h2>
+      <p class="muted">Partnerships, press, fleet enquiries, or you just want to tell us about your boat.</p>
+      <a class="btn btn-primary" href="mailto:jj@watchkeeper.me">jj@watchkeeper.me</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Watchkeeper Technologies Inc. · Pemberton, BC, Canada</span>
+    <span class="mono muted"><a href="https://www.instagram.com/watchkeepertech/">Instagram</a> · <a href="https://www.linkedin.com/company/watchkeeper-technologies">LinkedIn</a> · No update is no news.</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
