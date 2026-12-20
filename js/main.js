@@ -86,3 +86,41 @@ function render() {
 }
 
 render();
+
+// Scroll reveal + count-up on the proof strip.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.section-head, .work li, .service, .steps li, .principles li, .proof div, .studio-text').forEach(el => el.classList.add('reveal'));
+if (reduce) {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+} else {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    const n = e.target.querySelector('.proof strong, strong[data-count]');
+    if (e.target.matches('.proof div')) countUp(e.target.querySelector('strong'));
+  }), { threshold: .2 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+
+function countUp(el) {
+  const target = parseInt(el.textContent.replace(/,/g, ''), 10);
+  if (!target) return;
+  const t0 = performance.now(), dur = 1100;
+  const tick = now => {
+    const k = Math.min(1, (now - t0) / dur), v = Math.round(target * (1 - Math.pow(1 - k, 3)));
+    el.textContent = v.toLocaleString('en');
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+// Hero art: gentle tilt toward the pointer (desktop only).
+const art = document.querySelector('#hero-art img');
+if (art && !reduce && matchMedia('(hover:hover)').matches) {
+  const fig = art.parentElement;
+  fig.addEventListener('pointermove', e => {
+    const r = fig.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    art.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateZ(0)`;
+  });
+  fig.addEventListener('pointerleave', () => { art.style.transform = ''; });
+}
