@@ -39,6 +39,11 @@ const WORK = [
     stack: ['SwiftUI', 'ElevenLabs', 'Content pipeline'],
   },
   {
+    name: 'One Glove', kind: 'Lost-and-found matching · iPhone and Android', href: 'https://github.com/Emptyinbox-Team/one-glove',
+    desc: 'Photograph the glove you found or the one you lost; the app matches the pair and connects the two people. A small, kind product shipped natively on both platforms.',
+    stack: ['SwiftUI', 'Kotlin + Compose', 'Supabase', 'Image matching'],
+  },
+  {
     name: 'Ctrl Alt Delete tooling', kind: 'Internal automation · managed IT', href: 'https://ctrl-alt-delete.ca',
     desc: 'Quote portal, ticket-triage agents and reporting built for a working MSP: AI where it saves a technician an hour, plain scripts where it does not.',
     stack: ['Next.js', 'Supabase', 'Autotask API', 'Claude'],
@@ -55,7 +60,7 @@ const GLYPHS = {
 };
 
 const SERVICES = [
-  { glyph: 'phone', title: 'Native mobile apps', body: 'iPhone, iPad and Android apps in Swift and Kotlin. Offline-first when the job needs it, store submission handled end to end.', proof: '6 apps in the App Store, 1 in Google review' },
+  { glyph: 'phone', title: 'Native mobile apps', body: 'iPhone, iPad and Android apps in Swift and Kotlin. Offline-first when the job needs it, store submission handled end to end.', proof: '7 apps shipped across the App Store and Google Play' },
   { glyph: 'web', title: 'Web products & SaaS', body: 'Subscription products on Next.js and Supabase: auth, billing, roles, email, background jobs. Launched with analytics and error tracking already in place.', proof: 'WatchKeeper, three paid tiers' },
   { glyph: 'ai', title: 'AI features that earn their place', body: 'Summaries, drafting, voice input, agents on your own data. We use Claude and OpenAI where they make a product better and leave them out where they would just be a demo.', proof: 'Daily AI shore briefs in production since 2026' },
   { glyph: 'course', title: 'Narrated course & content apps', body: 'A pipeline that takes a syllabus to synthesized narration, demos and tests inside a polished app, in weeks rather than quarters.', proof: '169 lessons shipped across two apps' },
