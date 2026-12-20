@@ -251,7 +251,7 @@ const APPS=[
  {id:'cad',type:'web',img:'web-cad',name:'Control<br>Alt Delete',short:'Control Alt Delete',line:'Brand site, client portal, signable quote system and ticket-triage agents for a managed-IT firm.',meta:['Site','Portal','Stripe','Agents'],acc:'#ff3b3b',bg:'#120708',href:'https://ctrl-alt-delete.ca'},
  {id:'gotcrew',type:'phone',img:'gotcrew',name:'Got<br>Crew',short:'GotCrew',line:'A two-sided marketplace with profiles, trust signals and messaging. Native on both platforms.',meta:['iOS','Android','Marketplace'],acc:'#2ed3a0',bg:'#06100d',href:'https://apps.apple.com/app/id6839821594'},
  {id:'courses',type:'pair',img:'forecasting',img2:'diesel',name:'Course<br>Apps',short:'Course apps',line:'Three teaching apps, 169 narrated lessons, demos and tests. A pipeline from syllabus to store in weeks.',meta:['iOS','iPad','ElevenLabs','Offline'],acc:'#ffc96b',bg:'#0a0d12',href:'https://apps.apple.com/app/id6847294989'},
- {id:'northmark',type:'web',img:'web-northmark',name:'North<br>mark',short:'Northmark',line:'Five landing-page directions for an accounting firm, built as real pages so the client chose by using them.',meta:['Brand','Landing pages','Static'],acc:'#d4b36a',bg:'#0a100c',href:'#start'},
+ {id:'jjn',type:'web',img:'web-jjn',name:'Jimmy<br>James<br>North',short:'jimmyjamesnorth',line:'A photography portfolio built around the pictures: edge-to-edge grid, fast, no theme, no plugins.',meta:['Portfolio','Static','Photography'],acc:'#8fd3ff',bg:'#080c10',href:'https://jimmyjamesnorth.com'},
  {id:'oneglove',type:'phone',img:'oneglove',name:'One<br>Glove',short:'One Glove',line:'Photograph the glove you found or lost; it finds the other one. Image matching, iOS and Android.',meta:['iOS','Android','Image matching'],acc:'#ffd84d',bg:'#120d06',href:'https://github.com/Emptyinbox-Team/one-glove'},
  {id:'cloudnine',type:'web',img:'web-cloudnine',name:'Cloud Nine<br>Chronicles',short:'Cloud Nine Chronicles',line:'An editorial publication built as a fast static site: newspaper typography, no CMS, no page weight.',meta:['Editorial','Static','Photography'],acc:'#e8e1d1',bg:'#0d0c0a',href:'https://svcloudnine.cloud'},
  {id:'quicklog',type:'phone',img:'quicklog',name:'Quick<br>Log',short:'Quick Log',line:'Speech to structured data. Say what is happening and the entry is written, with position and time from the phone.',meta:['iOS','Android','Voice'],acc:'#4da3ff',bg:'#070b12',href:'https://apps.apple.com/app/id6840457001'},
@@ -260,7 +260,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
 
 /* build */
-const FAN=['oneglove','web-cad','gotcrew','web-watchkeeper','forecasting','web-northmark','quicklog'];
+const FAN=['oneglove','web-cad','gotcrew','web-watchkeeper','forecasting','web-jjn','quicklog'];
 $('#fan').innerHTML=FAN.map(f=>`<div class="ph${f.startsWith('web')?' web':''}"><img src="img/${f}.jpg" alt="" loading="eager"></div>`).join('');
 $('#scenes').innerHTML=APPS.map((a,i)=>`
 <section class="scene" id="s-${a.id}" style="--acc:${a.acc}" data-bg="${a.bg}">
