@@ -1,116 +1,366 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Watchkeeper Technologies</title>
-  <meta name="description" content="Watchkeeper Technologies is an independent product studio that designs and ships iOS, Android and web apps, with AI where it earns its place. Six apps shipped in a year. Hire us to build yours.">
-  <meta name="theme-color" content="#fbf6ee">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchkeeper Technologies</title>
+<meta name="description" content="Watchkeeper Technologies is a full-stack product studio: native mobile apps, web platforms and SaaS, AI agents and automation, and the sites that sell them. Shipped, in the stores, in use.">
+<meta name="theme-color" content="#07070a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070a; --fg:#f4f2ec; --mute:#8d8c94; --accent:#ffb020;
+  --disp:"Big Shoulders Display",Impact,sans-serif; --sans:"Archivo",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;cursor:none;transition:background 1.2s var(--ease)}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#000}
+
+/* grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.4s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,-1%)}100%{transform:translate(3%,1%)}}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:70;pointer-events:none;mix-blend-mode:difference}
+.cur-dot{width:8px;height:8px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.cur-ring{position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:44px;height:44px;transform:translate(-50%,-50%);mix-blend-mode:difference}
+.cur-ring i{display:block;width:100%;height:100%;border:1.5px solid #fff;border-radius:50%;transition:transform .25s var(--ease)}
+body.hovering .cur-ring i{transform:scale(1.6)}
+@media(hover:none){body{cursor:auto}.cur,.cur-ring{display:none}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1.1rem clamp(16px,3vw,40px);mix-blend-mode:difference;color:#fff}
+.wm{font:900 1.25rem/1 var(--disp);letter-spacing:.06em;text-transform:uppercase}
+.wm small{display:block;font:500 .62rem/1 var(--sans);letter-spacing:.3em;opacity:.7;margin-top:.3rem}
+.nav a.cta{font:500 .85rem var(--sans);letter-spacing:.04em;border:1px solid #fff;border-radius:999px;padding:.6rem 1.1rem}
+
+/* progress rail */
+.rail{position:fixed;right:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:14px;mix-blend-mode:difference}
+.rail a{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.3;transition:opacity .3s,transform .3s}
+.rail a.on{opacity:1;transform:scale(1.8)}
+@media(max-width:700px){.rail{display:none}}
+
+/* intro */
+.intro{height:280vh;position:relative}
+.intro .pin{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1400px}
+.k{position:absolute;left:clamp(16px,4vw,56px);top:50%;transform:translateY(-50%);z-index:3;font:900 clamp(4rem,10.5vw,11rem)/.86 var(--disp);text-shadow:0 2px 40px rgba(0,0,0,.6);text-transform:uppercase;letter-spacing:-.01em}
+.k span{display:block;overflow:hidden}
+.k span i{display:block;font-style:normal;transform:translateY(110%);transition:transform .9s var(--ease)}
+.k span i.on{transform:none}
+.k .acc{color:var(--accent)}
+.k .sub{font:500 clamp(.8rem,1.3vw,1rem)/1.5 var(--sans);text-transform:none;letter-spacing:0;color:var(--mute);max-width:34ch;margin-top:1.6rem;opacity:0;transition:opacity 1s var(--ease) .4s}
+.k .sub.on{opacity:1}
+.fan{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.ph{position:absolute;left:50%;top:50%;width:min(30vh,230px);aspect-ratio:9/19;border-radius:9% / 4.3%;background:#0b0b0e;padding:2.2%;box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1.5px rgba(255,255,255,.14);transform-style:preserve-3d;will-change:transform}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:7% / 3.4%;display:block}
+.ph::before{content:"";position:absolute;left:50%;top:2.6%;width:34%;height:3.6%;border-radius:999px;background:#0b0b0e;transform:translateX(-50%);z-index:2}
+.scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:500 .7rem var(--sans);letter-spacing:.3em;color:var(--mute);text-transform:uppercase;z-index:3}
+.scroll-hint::after{content:"";display:block;width:1px;height:38px;background:linear-gradient(var(--mute),transparent);margin:10px auto 0;animation:drop 1.6s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* scenes */
+.scene{height:190vh;position:relative}
+.scene .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:0 clamp(16px,5vw,80px);perspective:1600px}
+.sc-text{z-index:2}
+.sc-n{font:900 clamp(4rem,8.6vw,9.6rem)/.84 var(--disp);text-transform:uppercase;letter-spacing:-.01em;margin:0;position:relative}
+.sc-n .big{display:block;overflow:hidden}
+.sc-n .big i{display:block;font-style:normal;transform:translateY(105%)}
+.sc-idx{font:900 clamp(1rem,1.6vw,1.3rem)/1 var(--disp);color:var(--acc,var(--accent));letter-spacing:.2em;margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem}
+.sc-idx::after{content:"";height:1px;width:48px;background:currentColor;opacity:.6}
+.sc-line{font:500 clamp(1.1rem,2vw,1.6rem)/1.25 var(--sans);max-width:22ch;margin:1.6rem 0 1.2rem;opacity:0;transform:translateY(16px)}
+.sc-meta{display:flex;flex-wrap:wrap;gap:.5rem;opacity:0;transform:translateY(16px)}
+.sc-meta span{font:500 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.4rem .7rem;color:var(--fg)}
+.sc-meta a{font:500 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.4rem .9rem;background:var(--acc,var(--accent));color:#000}
+.sc-phone{justify-self:center;width:min(36vh,300px);aspect-ratio:9/19;border-radius:9% / 4.3%;background:#0b0b0e;padding:2.2%;box-shadow:0 60px 120px rgba(0,0,0,.65),inset 0 0 0 1.5px rgba(255,255,255,.16);position:relative;transform-style:preserve-3d;will-change:transform}
+.sc-phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:7% / 3.4%;display:block}
+.sc-phone::before{content:"";position:absolute;left:50%;top:2.6%;width:34%;height:3.6%;border-radius:999px;background:#0b0b0e;transform:translateX(-50%);z-index:2}
+.sc-phone::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 40%,transparent 60%,rgba(255,255,255,.06));pointer-events:none}
+.sc-glow{position:absolute;left:62%;top:50%;width:60vmax;height:60vmax;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--acc,var(--accent)) 0%,transparent 60%);opacity:.14;filter:blur(40px);pointer-events:none}
+.sc-ghost{position:absolute;right:-2vw;bottom:-4vw;font:900 clamp(10rem,32vw,34rem)/1 var(--disp);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.08);pointer-events:none;user-select:none}
+
+/* browser frame (web chapters) */
+.sc-web{justify-self:center;width:min(46vw,760px);aspect-ratio:16/10.6;border-radius:14px;background:#0b0b0e;box-shadow:0 60px 120px rgba(0,0,0,.65),inset 0 0 0 1.5px rgba(255,255,255,.16);position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.sc-web::before{content:"";position:absolute;left:0;right:0;top:0;height:5.5%;background:#15151a;border-bottom:1px solid rgba(255,255,255,.08)}
+.sc-web::after{content:"";position:absolute;left:1.6%;top:1.9%;width:1.4%;aspect-ratio:1;border-radius:50%;background:#ff5f57;box-shadow:2.4vw 0 0 #febc2e,4.8vw 0 0 #28c840;transform:scale(.6);transform-origin:left center}
+.sc-web img{position:absolute;left:0;right:0;top:5.5%;width:100%;height:94.5%;object-fit:cover;object-position:top;display:block}
+.sc-pair{justify-self:center;display:flex;gap:2vw;align-items:flex-end;transform-style:preserve-3d;will-change:transform}
+.sc-pair .sc-phone{transform:none!important;width:min(30vh,250px);transition:none}
+.sc-pair .sc-phone:nth-child(2){margin-bottom:5vh}
+.ph.web{width:min(44vh,340px);aspect-ratio:16/10.6;border-radius:12px;padding:0;overflow:hidden}
+.ph.web img{border-radius:0}.ph.web::before{width:100%;left:0;top:0;height:7%;border-radius:0;transform:none;background:#15151a}
+.ph.web img{height:93%;margin-top:7%}
+.lab{padding:0 clamp(16px,5vw,80px) 18vh;display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;align-items:start}
+.lab h3{font:900 clamp(1.6rem,3vw,2.6rem)/1 var(--disp);text-transform:uppercase;margin:0 0 1.6rem;color:var(--mute)}
+.lab ul{list-style:none;margin:0;padding:0}
+.lab li{padding:1.1rem 0;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:baseline}
+.lab li b{font:900 clamp(1.2rem,2vw,1.7rem)/1 var(--disp);text-transform:uppercase;white-space:nowrap}
+.lab li span{color:var(--mute);font-size:.95rem}
+.stats{display:flex;flex-wrap:wrap;gap:3vw 5vw;padding:0 clamp(16px,5vw,80px) 16vh}
+.stats div b{display:block;font:900 clamp(3rem,7vw,7rem)/.9 var(--disp);color:var(--accent)}
+.stats div span{color:var(--mute);font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* statement */
+.statement{min-height:100vh;display:grid;place-items:center;padding:20vh clamp(16px,5vw,80px);text-align:center}
+.statement h2{font:900 clamp(3.4rem,11vw,11rem)/.9 var(--disp);text-transform:uppercase;margin:0}
+.statement h2 em{font-style:normal;color:var(--accent)}
+.statement p{color:var(--mute);max-width:46ch;margin:2rem auto 0;font-size:clamp(1rem,1.4vw,1.2rem)}
+
+/* capabilities: three giant lines */
+.caps{padding:0 clamp(16px,5vw,80px) 20vh}
+.cap{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;padding:4vh 0;border-top:1px solid rgba(255,255,255,.12)}
+.cap h3{font:900 clamp(2.6rem,8vw,8rem)/.9 var(--disp);text-transform:uppercase;margin:0;transition:color .4s var(--ease),transform .5s var(--ease)}
+.cap:hover h3{color:var(--accent);transform:translateX(1vw)}
+.cap p{margin:0;color:var(--mute);max-width:38ch;text-align:right;font-size:.95rem}
+.cap p b{display:block;color:var(--fg);font-weight:500}
+
+/* process */
+.proc{padding:12vh clamp(16px,5vw,80px) 24vh;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;position:relative}
+.proc::before{content:"";position:absolute;left:clamp(16px,5vw,80px);right:clamp(16px,5vw,80px);top:calc(12vh + 2.1rem);height:1px;background:rgba(255,255,255,.14)}
+.proc div{position:relative;padding-top:3.4rem}
+.proc div::before{content:"";position:absolute;top:1.75rem;left:0;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px var(--bg)}
+.proc h4{font:900 clamp(1.8rem,3.4vw,3rem)/1 var(--disp);text-transform:uppercase;margin:0 0 .6rem}
+.proc p{margin:0;color:var(--mute);font-size:.92rem;max-width:30ch}
+
+/* end */
+.end{min-height:100vh;display:grid;place-items:center;text-align:center;padding:12vh clamp(16px,5vw,80px);position:relative;overflow:hidden}
+.end h2{font:900 clamp(3rem,10vw,10rem)/.9 var(--disp);text-transform:uppercase;margin:0 0 3rem}
+.mag{display:inline-block;font:900 clamp(1.4rem,3.4vw,3rem)/1 var(--disp);letter-spacing:.02em;background:var(--accent);color:#000;padding:1.2em 1.6em;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s var(--ease);will-change:transform}
+.mag:hover{box-shadow:0 0 0 12px rgba(255,176,32,.18)}
+.end .small{margin-top:2rem;color:var(--mute);font-size:.9rem}
+.end .small a{border-bottom:1px solid rgba(255,255,255,.3)}
+.shelf{display:flex;justify-content:center;gap:1.2vw;margin-top:8vh;perspective:900px}
+.shelf img{width:clamp(44px,6vw,86px);aspect-ratio:9/19;object-fit:cover;object-position:top;border-radius:10px;border:1px solid rgba(255,255,255,.15);transform:rotateY(-10deg);transition:transform .4s var(--ease)}
+.shelf img:hover{transform:rotateY(0) translateY(-10px) scale(1.08)}
+footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.4rem clamp(16px,5vw,80px);color:var(--mute);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.1)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .sc-web{width:min(88vw,520px)}.sc-pair .sc-phone{width:min(22vh,150px)}.lab{grid-template-columns:1fr}.lab li{grid-template-columns:1fr;gap:.3rem}
+  .scene{height:170vh}
+  .scene .pin{grid-template-columns:1fr;align-content:start;gap:3vh;padding-top:15vh}
+  .sc-n{font-size:clamp(3rem,15vw,6rem)}
+  .sc-phone{width:min(27vh,200px)}
+  .sc-glow{left:50%}
+  .cap{grid-template-columns:1fr}.cap p{text-align:left}
+  .proc{grid-template-columns:1fr 1fr;row-gap:2.4rem}.proc::before{display:none}.proc div::before{top:1.75rem}
+  .k{font-size:clamp(3.6rem,17vw,8rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .k span i,.sc-n .big i{transform:none!important}.sc-line,.sc-meta,.k .sub,.rv{opacity:1!important;transform:none!important}
+  body::after{display:none}
+}
+</style>
 </head>
 <body>
+<div class="cur"><div class="cur-dot"></div></div><div class="cur-ring"><i></i></div>
 
-  <header class="nav">
-    <a class="brand" href="#top" aria-label="Watchkeeper Technologies home">
-      <span class="brand-dot"></span>Watchkeeper<span class="brand-thin">&nbsp;Technologies</span>
-    </a>
-    <nav>
-      <a href="#work">Work</a>
-      <a href="#build">What we build</a>
-      <a href="#how">How we work</a>
-      <a href="#studio">Studio</a>
-    </nav>
-    <a class="btn btn-dark btn-sm" href="#start">Start a project</a>
-  </header>
+<header class="nav">
+  <a class="wm" href="#top">Watchkeeper<small>TECHNOLOGIES</small></a>
+  <a class="cta" href="#start" data-h>Start a project</a>
+</header>
+<nav class="rail" id="rail" aria-label="Apps"></nav>
 
-  <main id="top">
-
-    <section class="hero">
-      <div class="hero-text">
-        <p class="kicker">Independent product studio · iOS, Android, web, AI</p>
-        <h1>We build apps for people who work in <em>hard places.</em></h1>
-        <p class="lede">Designed, built and launched by a small senior team, with AI used where it earns its keep. Seven apps on the App Store and Google Play in twelve months, all of them field-tested a long way from a desk.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#start">Tell us what you're building</a>
-          <a class="btn btn-link" href="#work">See the work ↓</a>
-        </div>
-      </div>
-      <figure class="hero-art" id="hero-art">
-        <img src="img/hero.jpg" alt="A balanced tower of glossy coral ceramic forms wrapped by a ribbon of teal glass" width="1400" height="1750" fetchpriority="high">
-        <figcaption>Balance, under load. Our favourite kind of problem.</figcaption>
-      </figure>
-    </section>
-
-    <div class="ticker" aria-label="Technologies we work in">
-      <div class="ticker-track" id="ticker"></div>
+<main id="top">
+  <section class="intro" id="intro">
+    <div class="pin">
+      <div class="fan" id="fan"></div>
+      <h1 class="k">
+        <span><i>Apps.</i></span>
+        <span><i>Platforms.</i></span>
+        <span><i class="acc">Agents.</i></span>
+        <p class="sub">A full-stack product studio. Native mobile, web and SaaS, AI automation, and the sites that sell them. Everything here is live.</p>
+      </h1>
+      <div class="scroll-hint">Scroll</div>
     </div>
+  </section>
 
-    <section class="proof">
-      <div><strong>7</strong><span>apps shipped to the stores</span></div>
-      <div><strong>12</strong><span>months, idea to store</span></div>
-      <div><strong>169</strong><span>narrated lessons produced</span></div>
-      <div><strong>2</strong><span>weeks to a working first build</span></div>
-    </section>
+  <div id="scenes"></div>
 
-    <section id="work" class="section">
-      <div class="section-head">
-        <h2>Shipped, not slide-decked.</h2>
-        <p class="muted">Every product below is live, in real use, and was taken from a blank repo to a store listing by this studio. Tap any one to open it.</p>
-      </div>
-      <ol class="work" id="work-list"></ol>
-    </section>
+  <section class="statement">
+    <div>
+      <h2 class="rv">One team. <em>Whole product.</em></h2>
+      <p class="rv">Strategy, design, native code, backend, AI, launch and the first month of fixes, from the same small senior team you brief on day one. No agency layers, no hand-offs, no decks.</p>
+    </div>
+  </section>
 
-    <section id="build" class="section section-dark">
-      <div class="section-head">
-        <h2>What we build for clients.</h2>
-        <p class="muted">You bring the problem and the people who have it. We bring the whole stack and the habit of finishing.</p>
-      </div>
-      <div class="services" id="services"></div>
-    </section>
+  <section class="caps" id="caps">
+    <a class="cap rv" href="#start" data-h><h3>Native mobile</h3><p><b>Swift, Kotlin, offline-first</b>iPhone, iPad and Android, store submission handled end to end. Nine native apps shipped.</p></a>
+    <a class="cap rv" href="#start" data-h><h3>Web platforms &amp; SaaS</h3><p><b>Next.js, Supabase, Postgres, Stripe</b>Multi-tenant, auth, billing, roles, email, background jobs, analytics on day one.</p></a>
+    <a class="cap rv" href="#start" data-h><h3>AI agents &amp; automation</h3><p><b>Claude, OpenAI, voice, your own data</b>Briefs, triage, drafting, quoting. Wired into the systems you already run.</p></a>
+    <a class="cap rv" href="#start" data-h><h3>Brand &amp; marketing sites</h3><p><b>Fast, static, built to convert</b>Company sites, landing pages, editorial publications. No page builders.</p></a>
+    <a class="cap rv" href="#start" data-h><h3>Course &amp; content apps</h3><p><b>169 narrated lessons shipped</b>Syllabus to synthesized narration, demos and tests, inside a polished app, in weeks.</p></a>
+  </section>
 
-    <section id="how" class="section">
-      <div class="section-head">
-        <h2>How a project runs.</h2>
-        <p class="muted">Short, honest, and in the open. You see working software in the first two weeks, not a deck.</p>
-      </div>
-      <ol class="steps">
-        <li><h3>A conversation</h3><p>Thirty minutes on what you need and who it's for. If we're not the right fit we'll say so and point you somewhere better.</p></li>
-        <li><h3>A fixed-scope first sprint</h3><p>Two weeks, a real build on your phone at the end of it, and a clear price for the rest. No retainers until there is something worth retaining.</p></li>
-        <li><h3>Ship, then keep shipping</h3><p>Store submission, analytics, crash reporting and the first month of fixes are part of the job, not an upsell.</p></li>
-        <li><h3>You own everything</h3><p>Your repo, your accounts, your data. We document it so the next developer, if there is one, says thank you.</p></li>
-      </ol>
-    </section>
-
-    <section id="studio" class="section studio">
-      <div class="studio-text">
-        <h2>Senior hands, no hand-offs.</h2>
-        <p>Watchkeeper Technologies is founder-led. The person you brief is the person who designs the screens, writes the code and answers the phone when something breaks. Behind that sits years of running a managed-IT firm for real businesses, so we know what it is like to be on the receiving end of software that was shipped and forgotten.</p>
-        <p>We keep the studio small on purpose. Decisions take minutes, nothing gets lost between a sales call and a sprint, and our own products on the App Store are the portfolio, not a slide about one.</p>
-      </div>
-      <ul class="principles">
-        <li><strong>Working software over decks.</strong><span>You see a build in week two.</span></li>
-        <li><strong>Boring tech where it counts.</strong><span>Postgres, Swift, Kotlin, Next.js. New tools only when they beat the old ones.</span></li>
-        <li><strong>AI with a job to do.</strong><span>If a feature would not survive without the word "AI", it does not ship.</span></li>
-        <li><strong>You own it all.</strong><span>Repos, accounts, data and the docs to run them.</span></li>
+  <section class="lab" id="lab">
+    <div class="rv"><h3>Also on the bench</h3>
+      <ul>
+        <li><b>SEOWings</b><span>Multi-tenant AI marketing-intelligence SaaS: organic SEO, AI/LLM visibility, local, paid media and white-label reporting in one dashboard.</span></li>
+        <li><b>Nectar</b><span>AI-enhanced GTD for web, macOS and iOS. Capture from Slack, mail and meeting notes; AI clarifies and organizes.</span></li>
+        <li><b>Shore Crew</b><span>Native iOS companion for the people ashore: live track, status and escalation, joined by a single invite link.</span></li>
+        <li><b>Quote portal</b><span>Secure, signable, payable quote portal for a managed-IT firm: e-signature, Stripe, comments, unguessable URLs.</span></li>
       </ul>
-    </section>
+    </div>
+    <div class="rv"><h3>How we work</h3>
+      <ul>
+        <li><b>Stack</b><span>Swift, Kotlin, TypeScript, Next.js, Supabase, Postgres, Stripe, Inngest, Resend, Vercel, Claude, OpenAI, ElevenLabs.</span></li>
+        <li><b>Shape</b><span>Founder-led, senior only. You talk to the people writing the code.</span></li>
+        <li><b>Ownership</b><span>Your repos, your accounts, your data, documented.</span></li>
+        <li><b>Clients</b><span>Founders, operators and small businesses in Canada, New Zealand and anywhere with a time zone.</span></li>
+      </ul>
+    </div>
+  </section>
 
-    <section id="start" class="section start">
-      <h2>Have something that needs to exist?</h2>
-      <p>Tell us what it is, who it's for, and when you need it. We reply within a day.</p>
-      <a class="btn btn-primary btn-lg" href="mailto:jj@watchkeeper.me?subject=New%20project">jj@watchkeeper.me</a>
-      <p class="small">Or find us on <a href="https://www.linkedin.com/company/watchkeeper-technologies">LinkedIn</a> and <a href="https://www.instagram.com/watchkeepertech/">Instagram</a>.</p>
-    </section>
-  </main>
+  <section class="stats rv" id="stats">
+    <div><b>9</b><span>native apps in the stores</span></div>
+    <div><b>4</b><span>web platforms in production</span></div>
+    <div><b>1,700+</b><span>commits this year</span></div>
+    <div><b>2</b><span>weeks to a first working build</span></div>
+  </section>
 
-  <footer>
-    <span>© <span id="year"></span> Watchkeeper Technologies Inc.</span>
-    <span>Canada · working with clients anywhere</span>
-  </footer>
+  <section class="proc" id="how">
+    <div class="rv"><h4>Talk</h4><p>Thirty minutes on what you need and who it's for. If we're not the fit, we'll say so.</p></div>
+    <div class="rv"><h4>Sprint</h4><p>Two fixed-scope weeks. A real build on your phone at the end, and a clear price for the rest.</p></div>
+    <div class="rv"><h4>Ship</h4><p>Store submission, analytics, crash reporting and the first month of fixes are part of the job.</p></div>
+    <div class="rv"><h4>Own</h4><p>Your repo, your accounts, your data, documented so the next developer says thank you.</p></div>
+  </section>
 
-  <script src="js/main.js"></script>
+  <section class="end" id="start">
+    <div>
+      <h2 class="rv">Let's build<br>yours.</h2>
+      <a class="mag rv" id="mag" href="mailto:jj@watchkeeper.me?subject=New%20project" data-h>jj@watchkeeper.me</a>
+      <p class="small rv">We reply within a day. Also on <a href="https://www.linkedin.com/company/watchkeeper-technologies" data-h>LinkedIn</a> and <a href="https://www.instagram.com/watchkeepertech/" data-h>Instagram</a>.</p>
+      <div class="shelf rv" id="shelf"></div>
+    </div>
+  </section>
+</main>
+<footer><span>© <span id="y"></span> Watchkeeper Technologies Inc.</span><span>Independent product studio</span></footer>
+
+<script>
+const APPS=[
+ {id:'watchkeeper',type:'web',img:'web-watchkeeper',name:'Watch<br>Keeper',short:'WatchKeeper',line:'A subscription SaaS, a web app, iPhone, iPad and Android, and an AI that writes the daily brief.',meta:['Web','iOS','Android','SaaS','AI'],acc:'#ffb020',bg:'#07090f',href:'https://watchkeeper.me'},
+ {id:'cad',type:'web',img:'web-cad',name:'Control<br>Alt Delete',short:'Control Alt Delete',line:'Brand site, client portal, signable quote system and ticket-triage agents for a managed-IT firm.',meta:['Site','Portal','Stripe','Agents'],acc:'#ff3b3b',bg:'#120708',href:'https://ctrl-alt-delete.ca'},
+ {id:'gotcrew',type:'phone',img:'gotcrew',name:'Got<br>Crew',short:'GotCrew',line:'A two-sided marketplace with profiles, trust signals and messaging. Native on both platforms.',meta:['iOS','Android','Marketplace'],acc:'#2ed3a0',bg:'#06100d',href:'https://apps.apple.com/app/id6839821594'},
+ {id:'courses',type:'pair',img:'forecasting',img2:'diesel',name:'Course<br>Apps',short:'Course apps',line:'Three teaching apps, 169 narrated lessons, demos and tests. A pipeline from syllabus to store in weeks.',meta:['iOS','iPad','ElevenLabs','Offline'],acc:'#ffc96b',bg:'#0a0d12',href:'https://apps.apple.com/app/id6847294989'},
+ {id:'jjn',type:'web',img:'web-jjn',name:'Jimmy<br>James<br>North',short:'jimmyjamesnorth',line:'A photography portfolio built around the pictures: edge-to-edge grid, fast, no theme, no plugins.',meta:['Portfolio','Static','Photography'],acc:'#8fd3ff',bg:'#080c10',href:'https://jimmyjamesnorth.com'},
+ {id:'oneglove',type:'phone',img:'oneglove',name:'One<br>Glove',short:'One Glove',line:'Photograph the glove you found or lost; it finds the other one. Image matching, iOS and Android.',meta:['iOS','Android','Image matching'],acc:'#ffd84d',bg:'#120d06',href:'https://github.com/Emptyinbox-Team/one-glove'},
+ {id:'cloudnine',type:'web',img:'web-cloudnine',name:'Cloud Nine<br>Chronicles',short:'Cloud Nine Chronicles',line:'An editorial publication built as a fast static site: newspaper typography, no CMS, no page weight.',meta:['Editorial','Static','Photography'],acc:'#e8e1d1',bg:'#0d0c0a',href:'https://svcloudnine.cloud'},
+ {id:'quicklog',type:'phone',img:'quicklog',name:'Quick<br>Log',short:'Quick Log',line:'Speech to structured data. Say what is happening and the entry is written, with position and time from the phone.',meta:['iOS','Android','Voice'],acc:'#4da3ff',bg:'#070b12',href:'https://apps.apple.com/app/id6840457001'},
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+
+/* build */
+const FAN=['oneglove','web-cad','gotcrew','web-watchkeeper','forecasting','web-jjn','quicklog'];
+$('#fan').innerHTML=FAN.map(f=>`<div class="ph${f.startsWith('web')?' web':''}"><img src="img/${f}.jpg" alt="" loading="eager"></div>`).join('');
+$('#scenes').innerHTML=APPS.map((a,i)=>`
+<section class="scene" id="s-${a.id}" style="--acc:${a.acc}" data-bg="${a.bg}">
+  <div class="pin">
+    <div class="sc-glow"></div>
+    <div class="sc-text">
+      <div class="sc-idx">${String(i+1).padStart(2,'0')} / 08</div>
+      <h2 class="sc-n">${a.name.split('<br>').map(w=>`<span class="big"><i>${w}</i></span>`).join('')}</h2>
+      <p class="sc-line">${a.line}</p>
+      <div class="sc-meta">${a.meta.map(m=>`<span>${m}</span>`).join('')}<a href="${a.href}" target="_blank" rel="noopener" data-h>Open ↗</a></div>
+    </div>
+    ${a.type==='web'?`<div class="sc-web sc-art"><img src="img/${a.img}.jpg" alt="${a.short}"></div>`:a.type==='pair'?`<div class="sc-pair sc-art"><div class="sc-phone"><img src="img/${a.img}.jpg" alt=""></div><div class="sc-phone"><img src="img/${a.img2}.jpg" alt=""></div></div>`:`<div class="sc-phone sc-art"><img src="img/${a.img}.jpg" alt="${a.short} screen"></div>`}
+    <div class="sc-ghost">${String(i+1).padStart(2,'0')}</div>
+  </div>
+</section>`).join('');
+$('#rail').innerHTML=APPS.map(a=>`<a href="#s-${a.id}" title="${a.short}" data-h></a>`).join('');
+$('#shelf').innerHTML=['watchkeeper','quicklog','gotcrew','celestial','forecasting','diesel','oneglove'].map(id=>`<img src="img/${id}.jpg" alt="">`).join('');
+$('#y').textContent=new Date().getFullYear();
+
+/* helpers */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>1-Math.pow(1-t,3);
+function prog(el){const r=el.getBoundingClientRect();const total=r.height-innerHeight;return clamp(-r.top/total,0,1)}
+
+/* intro fan */
+const phones=[...document.querySelectorAll('.ph')];
+const kw=[...document.querySelectorAll('.k span i')], ksub=$('.k .sub');
+const N=FAN.length;
+function intro(p){
+  const spread=ease(clamp(p/.4,0,1));           // 0..1 : phones rise and fan out
+  const away=ease(clamp((p-.72)/.28,0,1));      // last stretch: phones drift up/out
+  const isM=innerWidth<860;
+  phones.forEach((ph,i)=>{
+    const t=(i-(N-1)/2)/((N-1)/2);              // -1..1
+    const x=lerp(isM?0:26, t*(isM?40:24)+(isM?0:26), spread);   // vw
+    const y=lerp(isM?34:28, (isM?26:4)+Math.abs(t)*9, spread) - away*160;
+    const rz=lerp(0,t*10,spread);
+    const ry=lerp(0,-t*32,spread);
+    const z=lerp(-200,-Math.abs(t)*340,spread);
+    const sc=1+(1-Math.abs(t))*.3*spread;
+    ph.style.transform=`translate(-50%,-50%) translate3d(${x}vw,${y}vh,${z}px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
+    ph.style.opacity=1-away;
+  });
+  kw.forEach((w,i)=>w.classList.toggle('on',p>=i*.09));
+  ksub.classList.toggle('on',p>.3);
+  $('.scroll-hint').style.opacity=p<.05?1:0;
+}
+
+/* scenes */
+const scenes=[...document.querySelectorAll('.scene')].map(s=>({el:s,bg:s.dataset.bg,phone:s.querySelector('.sc-art'),words:[...s.querySelectorAll('.sc-n .big i')],line:s.querySelector('.sc-line'),meta:s.querySelector('.sc-meta'),ghost:s.querySelector('.sc-ghost')}));
+const rail=[...document.querySelectorAll('#rail a')];
+let curBg='';
+function sceneTick(){
+  let active=-1;
+  scenes.forEach((s,i)=>{
+    const r=s.el.getBoundingClientRect();
+    if(r.top>innerHeight||r.bottom<0) return;
+    const p=prog(s.el);
+    if(r.top<=innerHeight*.5&&r.bottom>innerHeight*.5) active=i;
+    const inn=ease(clamp(p/.35,0,1)), out=ease(clamp((p-.8)/.2,0,1));
+    const web=s.el.querySelector('.sc-web'); const k=web?.45:1; const ry=lerp(26,-14,p)*k, rx=lerp(8,-6,p)*k, ty=lerp(30,-30,p);
+    s.phone.style.transform=`translateY(${ty+out*-60}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${lerp(.86,1,inn)*(1-out*.1)})`;
+    s.phone.style.opacity=1-out;
+    s.words.forEach((w,j)=>{w.style.transform=`translateY(${(1-ease(clamp((p-j*.05)/.3,0,1)))*105}%)`});
+    const t2=ease(clamp((p-.12)/.3,0,1));
+    s.line.style.opacity=t2*(1-out);s.line.style.transform=`translateY(${(1-t2)*16}px)`;
+    const t3=ease(clamp((p-.2)/.3,0,1));
+    s.meta.style.opacity=t3*(1-out);s.meta.style.transform=`translateY(${(1-t3)*16}px)`;
+    s.ghost.style.transform=`translateY(${lerp(10,-10,p)}vh)`;
+  });
+  rail.forEach((d,i)=>d.classList.toggle('on',i===active));
+  const bg=active>=0?scenes[active].bg:'#07070a';
+  if(bg!==curBg){curBg=bg;document.body.style.background=bg;document.documentElement.style.setProperty('--bg',bg)}
+}
+
+function tick(){
+  const ir=$('#intro').getBoundingClientRect();
+  if(ir.bottom>0) intro(prog($('#intro')));
+  sceneTick();
+  requestAnimationFrame(tick);
+}
+if(!reduce){requestAnimationFrame(tick)}else{
+  intro(.6);document.querySelectorAll('.sc-art').forEach(p=>p.style.transform='none');
+}
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* cursor + magnetic */
+if(matchMedia('(hover:hover)').matches&&!reduce){
+  const dot=$('.cur'),ring=$('.cur-ring');let mx=0,my=0,rx=0,ry=0;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`});
+  (function loop(){rx=lerp(rx,mx,.18);ry=lerp(ry,my,.18);ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+  document.querySelectorAll('[data-h],a').forEach(el=>{el.addEventListener('pointerenter',()=>document.body.classList.add('hovering'));el.addEventListener('pointerleave',()=>document.body.classList.remove('hovering'))});
+  const mag=$('#mag');
+  mag.addEventListener('pointermove',e=>{const r=mag.getBoundingClientRect();mag.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+  mag.addEventListener('pointerleave',()=>mag.style.transform='');
+}
+</script>
 </body>
 </html>
